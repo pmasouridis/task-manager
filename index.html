@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Task Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">✦</span>
+                    TaskManager
+                </h1>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <span class="sun-icon">☀️</span>
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="totalTasks">0</h3>
+                    <p class="stat-label">Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="completedTasks">0</h3>
+                    <p class="stat-label">Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="pendingTasks">0</h3>
+                    <p class="stat-label">Pending</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3 class="stat-value" id="completionRate">0%</h3>
+                    <p class="stat-label">Completion Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Task Section -->
+        <section class="add-task-section">
+            <div class="add-task-card">
+                <h2 class="section-title">Add New Task</h2>
+                <form class="add-task-form" id="addTaskForm">
+                    <div class="form-row">
+                        <input 
+                            type="text" 
+                            id="taskTitle" 
+                            class="form-input" 
+                            placeholder="Task title..."
+                            required
+                        >
+                        <select id="taskPriority" class="form-select">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-icon">+</span>
+                        Add Task
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tasks Lists -->
+        <section class="tasks-section">
+            <div class="tasks-columns">
+                <!-- Pending Tasks -->
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title">
+                            <span class="column-icon">📝</span>
+                            Pending
+                        </h3>
+                        <span class="task-count" id="pendingCount">0</span>
+                    </div>
+                    <div class="task-list" id="pendingList" data-status="pending">
+                        <!-- Tasks will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- In Progress Tasks -->
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title">
+                            <span class="column-icon">🚀</span>
+                            In Progress
+                        </h3>
+                        <span class="task-count" id="progressCount">0</span>
+                    </div>
+                    <div class="task-list" id="progressList" data-status="progress">
+                        <!-- Tasks will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Completed Tasks -->
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title">
+                            <span class="column-icon">✨</span>
+                            Completed
+                        </h3>
+                        <span class="task-count" id="completedCount">0</span>
+                    </div>
+                    <div class="task-list" id="completedList" data-status="completed">
+                        <!-- Tasks will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
