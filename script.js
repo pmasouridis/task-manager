@@ -341,15 +341,15 @@ class TaskManager {
             
             if (interval >= 1) {
                 if (name === 'month' && interval > 1) {
-                    return `ago ${interval} months`;
+                    return `${interval} months ago`;
                 } else if (name === 'day' && interval > 1) {
-                    return `ago ${interval} days`;
+                    return `${interval} days ago`;
                 } else if (name === 'hour' && interval > 1) {
-                    return `ago ${interval} hours`;
+                    return `${interval} hours ago`;
                 } else if (name === 'minute' && interval > 1) {
-                    return `ago ${interval} minutes`;
+                    return `${interval} minutes ago`;
                 }
-                return `ago ${interval} ${name}`;
+                return `${interval} ${name} ago`;
             }
         }
         
